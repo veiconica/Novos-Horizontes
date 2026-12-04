@@ -1,0 +1,75 @@
+.data,
+.locais {
+    background-color: rgba(84, 185, 197, 0.8);
+}
+
+.card1,
+.card {
+    background-color: rgba(84, 185, 197, 0.8);
+}
+
+.tag,
+.plano1 {
+    background-color: rgba(38, 80, 122, 0.8);
+}
+
+.plano2 {
+    background-color: rgba(25, 54, 83, 0.8);
+}
+
+.plano3 {
+    background-color: rgba(7, 36, 66, 0.8);
+}
+
+.logo-rodape {
+    width: 240px;
+    margin-right: 70px;
+}
+
+
+@media (max-width: 1024px) {
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px 30px;
+    }
+
+    .coluna-esquerda {
+        flex: none;
+        padding: 20px 0 0;
+    }
+
+    .coluna-direita {
+        flex: none;
+        padding: 20px 0 0;
+    }
+
+    .imagem-maior {
+        height: 300px;
+    }
+
+    .imagem-menor {
+        height: 200px;
+    }
+
+    .apresentacoes {
+        width: 90%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .titulo {
+        padding-top: 0;
+    }
+
+    .subtitulo {
+        font-size: 15px;
+    }
+
+    .hero {
+        padding: 0 15px;
+    }
+}
