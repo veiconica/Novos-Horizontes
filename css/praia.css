@@ -1,3 +1,22 @@
+body {
+    --fundo-resort: #7bc7d0;
+    --fundo-datas: #6bbecb;
+    --fundo-plano-basico: #32678a;
+    --fundo-plano-premium: #254b62;
+    --fundo-plano-luxo: #1f4155;
+    --texto-infraestrutura: #172b31;
+    --texto-plano: #172b31;
+}
+
+
+.botao {
+    justify-content: flex-start;
+}
+
+.botao-disponibilidade {
+    width: 65%;
+}
+
 .data,
 .locais {
     background-color: rgba(84, 185, 197, 0.8);
