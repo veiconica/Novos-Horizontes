@@ -1,50 +1,60 @@
 @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap');
 
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-.body {
-    overflow: hidden;
-}
-
-.header-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 40px;
-    position: relative; 
-}
-
-.logo {
-    width: 80px;
-    height: 60px;
-    object-fit: contain;
-}
-
-.nav-links {
-    display: flex;
-    gap: 60px;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: rgba(0, 24, 96, 1);
-    font-size: 20px;
+body {
     font-family: 'Raleway', sans-serif;
 }
 
 a:hover {
+    color: #e99e4b;
     text-decoration: underline;
-    color: rgba(233, 158, 75, 1.0);
 }
 
+/* ================ Cabeçalho ==================== */
+
+.header-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 4.5%;
+}
+
+.logo {
+    display: block;
+    width: 7rem;
+    height: 5rem;
+    object-fit: contain;
+}
+
+.nav-links {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10vw;
+}
+
+.nav-links a {
+    color: #193653;
+    font-size: 1.75rem;
+    text-decoration: none;
+}
+
+.nav-links a:first-child {
+    text-decoration: underline;
+    text-decoration-color: #efa34e;
+    text-underline-offset: 0.25em;
+}
+
+/* =============== Banner =============== */
 
 .container-banner {
     position: relative;
@@ -52,115 +62,132 @@ a:hover {
     overflow: hidden;
 }
 
+.container-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(25, 54, 83, 0.23);
+    pointer-events: none;
+}
+
 .banner_inicial {
-    width: 100%;
-    height: 300px;
     display: block;
+    width: 100%;
+    height: 32vw;
+    min-height: 16rem;
+    max-height: 35rem;
     object-fit: cover;
 }
 
 .titulo-banner {
     position: absolute;
+    z-index: 1;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    color: #ffffff;
     width: 90%;
+    transform: translate(-50%, -50%);
+    color: #ffffff;
+    text-align: center;
 }
 
 .titulo {
-    font-size: 3rem;
+    margin-bottom: 3rem;
+    font-size: 3.5rem;
     font-weight: 400;
-    font-family: 'Raleway', sans-serif;
-    margin-bottom: 10px;
     text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
-    padding-bottom: 20px;
 }
 
 .sub-titulo {
-    font-size: 1.2rem;
-    font-weight: normal;
-    margin: 5px 0;
-    letter-spacing: 1px;
+    margin: 0.3rem 0;
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.2;
     text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
-    font-family: 'Raleway', sans-serif;
 }
 
-/* ---------- Experiências ---------- */
+/* ================== Experiências ================ */
+
 .secao-experiencias {
     width: 100%;
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 0 20px;
+    max-width: 100rem;
+    margin: 2rem auto;
+    padding: 0 2%;
 }
 
 .galeria-cards {
     display: flex;
-    justify-content: space-between;
-    gap: 24px;
+    gap: 2.65vw;
 }
 
 .card-imagem {
     flex: 1;
-    height: 220px;
-    border-radius: 10px;
-    border: 1px solid #999999;
+    min-width: 0;
+    aspect-ratio: 1.7;
     overflow: hidden;
+    border: 1px solid #999999;
+    border-radius: 0.35rem;
 }
 
 .card-imagem img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
 }
 
 .titulo-secao {
-    text-align: center;
-    font-family: 'Raleway', sans-serif;
-    font-size: 2.2rem;
-    font-weight: 300;
+    margin-top: 2rem;
     color: #2b2b2b;
-    letter-spacing: 2px;
-    margin-top: 40px;
+    font-size: 3.25rem;
+    font-weight: 400;
+    text-align: center;
     text-transform: uppercase;
 }
 
-/* ---------- Hospedagem ---------- */
+.titulo-secao strong {
+    font-weight: 400;
+}
+
+/* ========== Hospedagem ================ */
+
 .secao-hospedagem {
     width: 100%;
-    margin: 20px 0;
-    border-top: 1px solid #333;
-    border-bottom: 1px solid #333;
+    margin-bottom: 3.5rem;
 }
 
 .linha-hospedagem {
     display: flex;
     width: 100%;
-    height: 300px;
+    min-height: 34.5vw;
+}
+
+.linha-hospedagem + .linha-hospedagem {
+    margin-top: 1.5rem;
 }
 
 .coluna-imagem {
-    flex: 1.4;
-    overflow: hidden;
+    position: relative;
+    flex: 0 0 60%;
 }
 
 .coluna-imagem img {
+    position: absolute;
+    inset: 0;
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
 }
 
 .coluna-texto {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    padding: 2rem 4.5%;
     text-align: center;
-    padding: 40px 35px;
 }
 
 .fundo-campo {
@@ -168,250 +195,307 @@ a:hover {
 }
 
 .fundo-praia {
-    background-color: #465769;
+    background-color: #31536f;
 }
 
 .descricao-hospedagem {
+    max-width: 24rem;
+    margin-bottom: 2rem;
     color: #ffffff;
-    font-family: 'Raleway', sans-serif;
-    font-size: 1.35rem;
+    font-size: 2.25rem;
     font-weight: 300;
-    line-height: 1.45;
-    margin-bottom: 30px;
-    max-width: 340px;
+    line-height: 1.2;
 }
 
 .botao-resort {
     display: inline-block;
+    width: 100%;
+    max-width: 24rem;
+    padding: 0.55em 0.75em;
+    border-radius: 0.25rem;
     background-color: #eea44c;
-    color: rgba(0, 24, 96, 1);
-    text-decoration: none;
+    color: #001860;
     font-family: 'Lato', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 500;
-    padding: 12px 0;
-    width: 85%;
-    max-width: 280px;
-    border-radius: 6px;
+    font-size: 1.5rem;
+    text-decoration: none;
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .botao-resort:hover {
-    background-color: #e09134;
     transform: translateY(-2px);
+    background-color: #e09134;
 }
+
+/* ================ Avaliações ================= */
+
+#avaliacao {
+    padding-top: 2.75rem;
+}
+
 .avaliacoes {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    width: 100%;
-    height: 80px;
-    font-family: 'Raleway', sans-serif;
-    font-size: 40px;
+    margin-bottom: 0.35em;
+    font-size: 3.25rem;
+    text-align: center;
 }
 
 .linha-avaliacoes {
     display: flex;
     justify-content: center;
-    width: 100%;
-    height: 10px;
+    margin: 0 auto;
 }
 
 .linha-avaliacoes > hr {
-    width: 70%;
-    height: 3px;
-    background-color: #000000;
+    width: 72%;
+    max-width: 76rem;
+    border: 0;
+    border-top: 2px solid #000000;
 }
 
 .estrelas {
     display: flex;
-    justify-content: space-between;
     justify-content: center;
     align-items: center;
-    width: 100%;
-    height: 60px;
-
+    gap: 0.35rem;
+    padding: 1.25rem 0;
 }
 
 .estrelas > svg {
-    color: #F2A04A;
-    padding-right: 3px;
-    padding-left: 3px;
-    width: 44px;
+    width: 3.5rem;
+    height: auto;
+    padding: 0;
+    color: #f2a04a;
 }
 
 .estrelas-comentarios {
     display: flex;
-    justify-content: space-between;
     justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 40px;
+    gap: 0.25rem;
+}
+
+.estrela-amarela-comentario,
+.estrela-cinza-comentario {
+    width: 1.65rem;
+    height: auto;
 }
 
 .estrela-amarela-comentario {
-    color: #F2A04A;
-    padding-right: 3px;
-    padding-left: 3px;
-    width: 35px;
-    height: 35px;
+    color: #f2a04a;
 }
 
 .estrela-cinza-comentario {
     color: #757575;
-    padding-right: 3px;
-    padding-left: 3px;
-    width: 35px;
-    height: 35px;
-
 }
 
 .carrossel {
-    --espaco: 20px; /* espaço entre os cards */
+    --espaco: 4.5vw;
     display: flex;
     gap: var(--espaco);
-    width: 70%;
-    margin: 0 auto;
-    padding: 5px 0;
+    width: 72%;
+    max-width: 76rem;
+    margin: 1.4rem auto 0;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid #000000;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
 }
 
 .comentarios-avaliacoes {
-    flex: 0 0 calc((100% - 2 * var(--espaco)) / 3); /* 3 cards visíveis */
-    scroll-snap-align: start;
+    flex: 0 0 calc((100% - 2 * var(--espaco)) / 3);
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 10px 15px;
+    gap: 0.5rem;
+    min-width: 0;
+    min-height: 12.8rem;
+    padding: 0.8rem;
     border: 2px solid #000000;
-    border-radius: 15px;
+    border-radius: 0.5rem;
+    scroll-snap-align: start;
 }
 
 .comentarios-avaliacoes > p {
     flex: 1;
     display: flex;
     align-items: center;
-    font-family: 'Raleway', sans-serif;
-    font-size: 1.1rem;
+    font-size: 1.125rem;
+    line-height: 1.15;
     text-align: center;
 }
 
 .autor {
-    font-family: 'Raleway', sans-serif;
-    font-size: 1rem;
-    font-weight: 800;
     color: #193653;
+    font-size: 1.0625rem;
+    font-weight: 800;
 }
 
-.slide {
-    flex: 0 0 100%;
-    scroll-snap-align: center;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
+/* ==================== Rodapé ================ */
 
 .footer-index {
+    display: grid;
+    grid-template-columns: minmax(0, 34fr) 8fr minmax(0, 58fr);
+    grid-template-areas:
+        "logo . contato"
+        "logo . telefone"
+        "redes . email";
+    align-content: start;
+    align-items: center;
+    justify-items: center;
+    gap: 0.4rem 0;
+    min-height: 20rem;
+    padding: 3rem 1rem;
     background-color: #193653;
-    width: 100%;
-    height: 290px;
+    color: #ffffff;
+    text-align: center;
 }
 
 .img-NH-index {
-    position: absolute;
-    width: 250px;
-    margin-left: 60px;
-    margin-top: 30px;
+    grid-area: logo;
+    width: 18.5rem;
+    max-width: 100%;
+    height: 6.8rem;
+    object-fit: cover;
 }
 
 .contato-index {
-    font-family: 'Raleway', sans-serif;
+    grid-area: contato;
+    font-size: 3.25rem;
     font-weight: 400;
-    font-size: 46px;
-    color: #ffffff;
-    padding-top: 45px;
-    padding-left: 800px;
-    position: absolute;
-}
-
-.footer-icones {
-    display: flex;
-    justify-content: space-between;
-    width: 220px;
-    margin-left: 78px;
-    padding-top: 160px;
-}
-
-.logo-facebook-index {
-    width: 60px;
-}
-
-.logo-whatsapp-index {
-    width: 60px;
-}
-
-.logo-insta-index {
-    width: 60px;
 }
 
 .numero-contato-index {
-    display: flex;
-    position: absolute;
-    font-family: 'Poppins', sans-serif;
-    font-size: 30px;
-    color: #ffffff;
-    margin-left: 723px;
-    margin-top: 120px;
+    grid-area: telefone;
+    font-size: 2.4rem;
 }
 
 .email-contato-index {
-    display: flex;
-    position: absolute;
-    font-family: 'Poppins', sans-serif;
-    font-size: 20px;
-    color: #ffffff;
-    margin-left: 708px;
-    margin-top: 160px;
+    grid-area: email;
+    align-self: start;
+    font-size: 1.75rem;
+    overflow-wrap: anywhere;
 }
-@media (max-width: 768px) {
-    /* Cabeçalho */
+
+.footer-icones {
+    grid-area: redes;
+    display: flex;
+    gap: 2vw;
+}
+
+.footer-icones > img {
+    width: 5vw;
+    max-width: 5rem;
+}
+
+
+/* ============== Responsividade ================= */
+
+@media (max-width: 1000px) {
+    .nav-links a {
+        font-size: 1.25rem;
+    }
+
+    .titulo {
+        margin-bottom: 1.5rem;
+        font-size: 2.75rem;
+    }
+
+    .sub-titulo {
+        font-size: 1.5rem;
+    }
+
+    .titulo-secao,
+    .avaliacoes,
+    .contato-index {
+        font-size: 2.5rem;
+    }
+
+    .descricao-hospedagem {
+        font-size: 1.5rem;
+    }
+
+    .botao-resort {
+        font-size: 1.125rem;
+    }
+
+    .numero-contato-index {
+        font-size: 1.6rem;
+    }
+
+    .email-contato-index {
+        font-size: 1.125rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .comentarios-avaliacoes {
+        flex-basis: calc((100% - var(--espaco)) / 2);
+        min-height: 10rem;
+    }
+}
+
+@media (max-width: 600px) {
     .header-container {
         flex-direction: column;
-        padding: 15px 20px;
-        gap: 15px;
+        gap: 0.5rem;
+        padding-bottom: 0.85rem;
+    }
+
+    .logo {
+        width: 4.5rem;
+        height: 3rem;
     }
 
     .nav-links {
         position: static;
         transform: none;
-        gap: 25px;
         flex-wrap: wrap;
         justify-content: center;
+        gap: 1.5rem;
     }
 
     .nav-links a {
-        font-size: 18px;
+        font-size: 1rem;
     }
 
-    /* Experiências */
+    .titulo {
+        margin-bottom: 1rem;
+        font-size: 2rem;
+    }
+
+    .sub-titulo {
+        font-size: 0.875rem;
+    }
+
+    .secao-experiencias {
+        margin: 1rem auto;
+        padding: 0 1rem;
+    }
+
     .galeria-cards {
         flex-direction: column;
+        gap: 0.75rem;
     }
 
     .card-imagem {
         flex: none;
-        height: 200px;
+    }
+
+    .titulo-secao,
+    .avaliacoes,
+    .contato-index {
+        font-size: 1.75rem;
     }
 
     .titulo-secao {
-        font-size: 1.6rem;
+        margin-top: 1rem;
     }
 
-    /* Hospedagem */
+    .secao-hospedagem {
+        margin-bottom: 1rem;
+    }
+
     .linha-hospedagem {
         flex-direction: column;
-        height: auto;
+        min-height: 0;
     }
 
     .linha-invertida {
@@ -420,42 +504,82 @@ a:hover {
 
     .coluna-imagem {
         flex: none;
-        width: 100%;
-        height: 250px;
+        aspect-ratio: 1.75;
     }
 
     .coluna-texto {
-        flex: none;
-        width: 100%;
-        padding: 30px 20px;
-    }
-    .footer-index {
-        height: auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 15px;
-        padding: 30px 15px;
-        text-align: center;
+        padding: 1.5rem 1rem;
     }
 
-    .img-NH-index,
-    .contato-index,
-    .numero-contato-index,
+    .descricao-hospedagem {
+        margin-bottom: 1rem;
+        font-size: 1.0625rem;
+    }
+
+    #avaliacao {
+        padding-top: 1rem;
+    }
+
+    .linha-avaliacoes > hr,
+    .carrossel {
+        width: calc(100% - 2rem);
+    }
+
+    .carrossel {
+        --espaco: 1rem;
+        margin-top: 0.75rem;
+        padding-bottom: 0.75rem;
+    }
+
+    .comentarios-avaliacoes {
+        flex-basis: 100%;
+    }
+
+    .comentarios-avaliacoes > p,
+    .autor {
+        font-size: 0.875rem;
+    }
+
+    .estrelas {
+        padding: 0.75rem 0;
+    }
+
+    .estrelas > svg {
+        width: 1.75rem;
+    }
+
+    .estrela-amarela-comentario,
+    .estrela-cinza-comentario {
+        width: 1rem;
+    }
+
+    .footer-index {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "logo" "contato" "telefone" "email" "redes";
+        gap: 0.65rem;
+        min-height: 0;
+        padding: 1.5rem 1rem;
+    }
+
+    .img-NH-index {
+        width: 12rem;
+        height: 4rem;
+    }
+
+    .numero-contato-index {
+        font-size: 1rem;
+    }
+
     .email-contato-index {
-        position: static;
-        margin: 0;
-        padding: 0;
+        font-size: 0.875rem;
     }
 
     .footer-icones {
-        margin: 0;
-        padding: 0;
-        gap: 20px;
-        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 0.5rem;
     }
 
-    .contato-index { font-size: 32px; }
-    .numero-contato-index { font-size: 22px; }
-    .email-contato-index { font-size: 15px; }
+    .footer-icones > img {
+        width: 1.75rem;
+    }
 }
